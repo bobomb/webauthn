@@ -8795,11 +8795,18 @@ alters the trust model of the [=Web Authentication API=] in the following ways:
 
 - **Per-origin configuration mechanism required:** As this extension's permissions are per origin,
     [=user agents=] MUST only provide configuration mechanisms which are per-origin basis
-    via [=user agent=] policy (e.g. UA settings or enterprise policy).
+    via [=user agent=] policy (e.g. UA settings or enterprise policy). [=User agents=] MUST NOT
+    offer a configuration that permits all origins to use this extension.
 
-[=User agents=] that grant this extension SHOULD clearly communicate to users when a
-remote-desktop-proxied WebAuthn operation is in progress, so that users understand
-that their authenticator is being used on behalf of a remotely hosted application.
+- **Per-request user awareness required:** [=User agents=] MUST inform the user, at the time of the
+    request, that the request is being redirected from a remote session, so that the user
+    understands — before the [=registration ceremony=] or [=authentication ceremony=] completes —
+    that their [=authenticator=] is being used on behalf of a remotely hosted application.
+
+    Note: The mechanism by which an origin obtains the per-origin permission above is
+    [=user agent=]-specific. Examples include an enterprise or device-management policy that
+    enumerates the permitted [=Remote desktop web client=] origins, or an explicit per-origin
+    opt-in in the [=user agent=]'s settings.
 
 
 ## Security considerations for [=[RPS]=] ## {#sctn-security-considerations-rp}
